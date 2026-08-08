@@ -1,0 +1,8 @@
+{
+  "name": "StoryFrame Studios",
+  "description": "Premium cinematic book publishing, interactive 3D book experience, and trailer production studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
