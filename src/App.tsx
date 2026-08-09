@@ -21,7 +21,14 @@ import { PaystackSubscriptionModal, SubscriptionState } from './components/Payst
 import { Sparkles, Film, BookOpen, UserCheck, ShoppingBag, MessageSquare, Play, ArrowRight, ShieldCheck, Star } from 'lucide-react';
 
 export const App: React.FC = () => {
-  const [activePage, setActivePage] = useState<string>('home');
+  const validPages = ['home', 'about-book', 'meet-author', 'trailers', 'ai-studio', 'gallery', 'store', 'faq'];
+
+  const getPageFromUrl = () => {
+    const page = window.location.pathname.replace('/', '');
+    return validPages.includes(page) ? page : 'home';
+  };
+
+  const [activePage, setActivePage] = useState<string>(getPageFromUrl());
   const [isTrailerModalOpen, setIsTrailerModalOpen] = useState(false);
   const [isSampleOpen, setIsSampleOpen] = useState(false);
   const [orderProduct, setOrderProduct] = useState<{ title: string; price: string; type: string } | null>(null);
@@ -149,8 +156,12 @@ export const App: React.FC = () => {
     }
   };
 
-  const handleSelectPage = (pageId: string) => {
+   const handleSelectPage = (pageId: string) => {
     setActivePage(pageId);
+
+    const newUrl = pageId === 'home' ? '/' : `/${pageId}`;
+    window.history.pushState({}, '', newUrl);
+
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
